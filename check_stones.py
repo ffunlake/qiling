@@ -41,7 +41,7 @@ def check_pool(section):
 
 
 if __name__ == '__main__':
-    catalog = Path(__file__).with_name('融石图鉴.md').read_text(encoding='utf-8')
+    catalog = (Path(__file__).resolve().parent / 'docs' / 'gameplay' / '融石图鉴.md').read_text(encoding='utf-8')
     pools = catalog.split('\n## ')[1:]
     if {section.split(' · ')[0] for section in pools} != {'刀', '剑', '弓', '杖'}:
         raise ValueError('四系石池不完整')
